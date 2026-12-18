@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual do Aplicativo LogoAX</title>
+
+  <!-- KaTeX: CSS e Scripts para renderizar LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ]
+        });"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f7fafc;
+      color: #2d3748;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 860px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 40px 36px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      pointer-events: none;
+    }
+
+    .top-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-portal {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4a5568;
+      background-color: rgba(237, 242, 247, 0.95);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid #cbd5e0;
+      padding: 7px 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-portal:hover {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      border-color: #2b6cb0;
+    }
+
+    .header-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-logos img {
+      max-height: 64px;
+      width: auto;
+    }
+
+    .header-logos img.logo-destaque {
+      max-height: 96px;
+    }
+
+    .instituicao {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4a5568;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .instituicao p {
+      margin: 2px 0;
+    }
+
+    .cursos {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4a5568;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .cursos p {
+      margin: 2px 0;
+    }
+
+    .professor {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #4a5568;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .professor p {
+      margin: 2px 0;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+      text-align: center;
+      color: #1a202c;
+      line-height: 1.3;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #4a5568;
+      font-size: 1.08rem;
+      margin-top: 0;
+      margin-bottom: 26px;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: #2b6cb0;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #2c5282;
+    }
+
+    .btn-teal {
+      background-color: #319795;
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background-color: #285e61;
+    }
+
+    .btn-secondary {
+      background-color: #edf2f7;
+      color: #2d3748;
+      border: 1px solid #cbd5e0;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-video {
+      background-color: #fff5f5;
+      color: #c53030;
+      border: 1px solid #feb2b2;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-video:hover {
+      background-color: #c53030;
+      color: #ffffff;
+      border-color: #c53030;
+    }
+
+    /* Sumário Rápido */
+    .toc-box {
+      background-color: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .toc-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #4a5568;
+      margin: 0 0 10px 0;
+      text-align: center;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .toc-link {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #2d3748;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e0;
+      padding: 6px 11px;
+      border-radius: 7px;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .toc-link:hover {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      border-color: #2b6cb0;
+    }
+
+    .intro-box {
+      background-color: #edf2f7;
+      border-left: 4px solid #2b6cb0;
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+
+    .intro-box p {
+      margin: 0 0 10px 0;
+      font-size: 0.96rem;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    section[id] {
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      color: #1a202c;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 8px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .badge-azul {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+    }
+
+    .badge-verde {
+      background-color: #e6fffa;
+      color: #285e61;
+    }
+
+    .chapter-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 22px;
+      background-color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .chapter-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.1rem;
+      color: #2b6cb0;
+    }
+
+    .chapter-card.teal h3 {
+      color: #285e61;
+    }
+
+    .chapter-card h4 {
+      margin: 16px 0 8px 0;
+      font-size: 0.98rem;
+      color: #1a202c;
+    }
+
+    .chapter-card p {
+      margin: 0 0 10px 0;
+      font-size: 0.95rem;
+      color: #4a5568;
+    }
+
+    .chapter-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .chapter-card ul,
+    .chapter-card ol {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+      color: #4a5568;
+      font-size: 0.95rem;
+    }
+
+    .chapter-card li {
+      margin-bottom: 6px;
+    }
+
+    .chapter-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Figuras */
+    figure.manual-figure {
+      margin: 16px 0 6px 0;
+      padding: 14px;
+      background-color: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    figure.manual-figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      display: block;
+      margin: 0 auto;
+    }
+
+    figure.manual-figure img.img-medium {
+      max-width: 540px;
+      width: 100%;
+    }
+
+    figure.manual-figure img.img-compact {
+      max-width: 460px;
+      width: 100%;
+    }
+
+    figure.manual-figure figcaption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #4a5568;
+      font-weight: 500;
+    }
+
+    /* Caixas de Dica, Aviso e Exemplo */
+    .tip-box {
+      background-color: #fffaf0;
+      border: 1px solid #fbd38d;
+      border-left: 4px solid #d69e2e;
+      border-radius: 8px;
+      padding: 13px 16px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      color: #744210;
+    }
+
+    .tip-box strong {
+      color: #744210;
+    }
+
+    .warning-inline {
+      display: inline-block;
+      margin-top: 4px;
+      color: #9b2c2c;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .exemplo-box {
+      background-color: #f7fafc;
+      border-left: 4px solid #319795;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .exemplo-box.azul {
+      border-left-color: #2b6cb0;
+    }
+
+    .exemplo-box p {
+      margin: 0 0 8px 0;
+      font-size: 0.94rem;
+      color: #2d3748;
+    }
+
+    .exemplo-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Código e Teclas */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.88em;
+      background-color: #edf2f7;
+      color: #1a202c;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    pre {
+      background-color: #1a202c;
+      color: #edf2f7;
+      padding: 14px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #1a202c;
+      background-color: #edf2f7;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+    }
+
+    /* Tabelas */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background-color: #ffffff;
+    }
+
+    th,
+    td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #edf2f7;
+      color: #1a202c;
+      font-weight: 600;
+    }
+
+    .colors-table th,
+    .colors-table td {
+      text-align: center;
+    }
+
+    .colors-table td:nth-child(2),
+    .colors-table th:nth-child(2) {
+      text-align: left;
+    }
+
+    .color-swatch {
+      display: inline-block;
+      width: 44px;
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e0;
+      vertical-align: middle;
+    }
+
+    .video-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .text-red {
+      color: #c53030;
+      font-weight: 600;
+    }
+
+    /* Grade de Tecnologias */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .tech-item {
+      background-color: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #4a5568;
+    }
+
+    .tech-item strong {
+      color: #1a202c;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Rodapé Padrão */
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #718096;
+    }
+
+    .footer img {
+      margin-top: 10px;
+      height: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      .actions-bar .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body id="topo">
+
+  <div class="container">
+    <div class="top-nav">
+      <div class="top-nav-group">
+        <a href="https://alexjordane.github.io/" class="btn-portal">🏠 Portal Principal</a>
+        <a href="index.html" class="btn-portal">&larr; Voltar</a>
+      </div>
+      <a href="LogoAX.html" class="btn-portal">🐢 Abrir LogoAX</a>
+    </div>
+
+    <div class="header-logos">
+      <img src="https://alexjordane.github.io/Limat.jpeg" alt="Limat" class="logo-destaque">
+      <img src="https://alexjordane.github.io/ifes.png" alt="Instituto Federal do Espírito Santo">
+      <img src="https://alexjordane.github.io/Educimat.png" alt="Educimat" class="logo-destaque">
+    </div>
+
+    <div class="instituicao">
+      <p>Instituto Federal do Espírito Santo</p>
+    </div>
+
+    <div class="cursos">
+      <p>Licenciatura em Matemática &bull; Educimat</p>
+    </div>
+
+    <div class="professor">
+      <p>Professor Alex Jordane</p>
+    </div>
+
+    <h1>Manual do Aplicativo LogoAX</h1>
+    <p class="subtitulo">Guia de referência da interface, comandos, coordenadas, cores, repetição e procedimentos</p>
+
+    <div class="actions-bar">
+      <a href="LogoAX.html" class="btn btn-primary" target="_blank">
+        🐢 Abrir Aplicativo LogoAX
+      </a>
+      <a href="Manual_Logo.pdf" class="btn btn-teal" target="_blank">
+        📄 Baixar Manual em PDF
+      </a>
+      <a href="https://github.com/AlexJordane/LogoAX/" class="btn btn-secondary" target="_blank" rel="noopener">
+        🔗 Repositório no GitHub
+      </a>
+    </div>
+
+    <!-- Sumário Rápido -->
+    <nav class="toc-box" aria-label="Navegação do manual">
+      <p class="toc-title">Sumário Rápido</p>
+      <div class="toc-links">
+        <a href="#apresentacao" class="toc-link">Apresentação</a>
+        <a href="#interface" class="toc-link">1. Interface Visual</a>
+        <a href="#comandos-basicos" class="toc-link">2.1 Básicos e Tela</a>
+        <a href="#coordenadas" class="toc-link">2.3 Coordenadas</a>
+        <a href="#lapis-cores" class="toc-link">2.4 Lápis e Cores</a>
+        <a href="#repita" class="toc-link">2.5 Comando repita</a>
+        <a href="#aprenda" class="toc-link">2.6 Comando aprenda</a>
+      </div>
+    </nav>
+
+    <!-- APRESENTAÇÃO -->
+    <section id="apresentacao">
+      <div class="intro-box">
+        <p>
+          O <strong>LogoAX</strong> é um ambiente interativo de aprendizagem para exploração geométrica baseado na
+          linguagem <strong>Logo</strong>, desenvolvida no final da década de 1960 por <strong>Seymour Papert</strong> e
+          sua equipe como recurso para a aprendizagem e o desenvolvimento cognitivo.
+        </p>
+        <p>
+          Este manual foi estruturado para orientar o uso do aplicativo na disciplina de
+          <strong>Tecnologias Digitais em Educação Matemática</strong>, servindo como referência direta para os
+          componentes da interface e os comandos da tartaruga durante o planejamento e a escrita de roteiros.
+        </p>
+      </div>
+
+      <div class="chapter-card">
+        <h3>Sobre o Aplicativo e Tecnologias</h3>
+        <p>
+          O LogoAX funciona integralmente no navegador (<em>client-side</em>), sem necessidade de instalação de pacotes
+          ou servidores locais: basta abrir o aplicativo em qualquer navegador web moderno. Em caso de erro de sintaxe
+          ou chamada a comandos não aprendidos, o sistema exibe alertas informativos em destaque amarelo no topo da tela.
+        </p>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <strong>HTML5 e CSS3</strong>
+            Interface e estruturação visual do ambiente de programação.
+          </div>
+          <div class="tech-item">
+            <strong>JavaScript (ES6)</strong>
+            Lógica da aplicação, gestão de memória e tradução dos comandos Logo.
+          </div>
+          <div class="tech-item">
+            <strong>Python</strong>
+            Linguagem base executada nos bastidores para controlar a tartaruga.
+          </div>
+          <div class="tech-item">
+            <strong>Skulpt</strong>
+            Interpretador Python client-side em <a href="https://skulpt.org/" target="_blank" rel="noopener">skulpt.org</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: INTERFACE VISUAL E CONTROLES -->
+    <section id="interface">
+      <h2>1. Interface Visual e Controles</h2>
+
+      <div class="chapter-card">
+        <span class="badge badge-azul">Visão Geral</span>
+        <h3>Organização da Tela do LogoAX</h3>
+        <p>
+          A tela do LogoAX está organizada para facilitar a exploração geométrica e a programação. O espaço é dividido
+          em quatro áreas com funções específicas, que trabalham de maneira integrada para dar movimento à tartaruga.
+        </p>
+        <figure class="manual-figure">
+          <img src="imagem_tela_geral.png" alt="Visão geral da tela do aplicativo LogoAX">
+          <figcaption>Figura 1 — Visão geral do aplicativo LogoAX.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter-card">
+        <h3>1.1 Área de Desenho</h3>
+        <p>
+          A <strong>Área de Desenho</strong> é o palco principal, onde a tartaruga realiza seus movimentos, traçando
+          linhas e figuras geométricas conforme as instruções recebidas. O palco possui dimensões fixas de
+          $700 \times 500$ pixels, garantindo proporção constante para os traçados, com a origem $(0, 0)$ localizada no
+          centro da tela, de onde a tartaruga inicia sua jornada.
+        </p>
+        <figure class="manual-figure">
+          <img src="imagem_area_desenho.png" alt="Área de Desenho do LogoAX com a tartaruga no centro" class="img-medium">
+          <figcaption>Figura 2 — Área de Desenho.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter-card">
+        <h3>1.2 Editor de Procedimentos</h3>
+        <p>
+          O <strong>Editor de Procedimentos</strong> é o espaço reservado para a escrita de roteiros mais longos e
+          estruturados. Nele, é possível planejar um desenho completo e ensinar novos comandos à tartaruga por meio do
+          comando <code>aprenda</code>.
+        </p>
+        <p>Logo abaixo da caixa de texto, existem dois botões:</p>
+        <ul>
+          <li><strong>Executar:</strong> lê todo o texto escrito no editor, ensina os novos procedimentos à tartaruga e realiza a animação na Área de Desenho.</li>
+          <li><strong>Salvar:</strong> baixa o código digitado para o computador em formato de arquivo de texto (<code>.txt</code>), preservando a construção para uso futuro.</li>
+        </ul>
+        <figure class="manual-figure">
+          <img src="imagem_editor.png" alt="Editor de Procedimentos e botões Executar e Salvar" class="img-compact">
+          <figcaption>Figura 3 — Editor de Procedimentos e seus respectivos botões.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter-card">
+        <h3>1.3 Histórico (Modo Interativo)</h3>
+        <p>
+          O <strong>Histórico</strong> funciona como a memória dos passos recentes. Toda vez que um comando é enviado no
+          modo interativo, ele é registrado nessa caixa em ordem sequencial.
+        </p>
+        <p>
+          Abaixo do painel, o botão <strong>Salvar Histórico</strong> permite baixar essa lista de comandos em arquivo
+          de texto (<code>.txt</code>), recurso útil para documentar testes e investigações.
+        </p>
+        <figure class="manual-figure">
+          <img src="imagem_historico.png" alt="Painel de Histórico de Comandos do LogoAX" class="img-compact">
+          <figcaption>Figura 4 — Painel de Histórico.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chapter-card">
+        <h3>1.4 Comando Interativo</h3>
+        <p>
+          A barra de <strong>Comando Interativo</strong> estabelece o diálogo direto e imediato com a tartaruga,
+          permitindo enviar instruções individuais e acompanhar o resultado na tela instantaneamente.
+        </p>
+        <ul>
+          <li><strong>Executar</strong> (ou tecla <kbd>Enter</kbd>): envia e executa imediatamente o comando digitado.</li>
+          <li><strong>Limpar Histórico:</strong> esvazia a memória recente de comandos interativos, apaga os traços feitos e devolve a tartaruga ao centro da tela para uma nova exploração.</li>
+        </ul>
+        <figure class="manual-figure">
+          <img src="imagem_comando_interativo.png" alt="Barra de Comando Interativo e botões de controle" class="img-medium">
+          <figcaption>Figura 5 — Barra de Comando Interativo e botões de controle.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: COMANDOS DO LOGO -->
+    <section id="comandos-basicos">
+      <h2>2. Comandos do LogoAX</h2>
+
+      <div class="chapter-card">
+        <span class="badge badge-azul">Movimento Relativo</span>
+        <h3>2.1 Comandos Básicos</h3>
+        <p>
+          Os comandos básicos controlam o deslocamento relativo e a rotação da tartaruga. O valor informado logo após o
+          comando indica a quantidade de passos ou o ângulo de giro em graus.
+        </p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Comando</th>
+                <th>Descrição</th>
+                <th>Exemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>pf n</code></td>
+                <td>Move a tartaruga para a frente $n$ passos.</td>
+                <td><code>pf 100</code></td>
+              </tr>
+              <tr>
+                <td><code>pt n</code></td>
+                <td>Move a tartaruga para trás $n$ passos.</td>
+                <td><code>pt 50</code></td>
+              </tr>
+              <tr>
+                <td><code>pd a</code></td>
+                <td>Gira a tartaruga para a direita em $a$ graus.</td>
+                <td><code>pd 90</code></td>
+              </tr>
+              <tr>
+                <td><code>pe a</code></td>
+                <td>Gira a tartaruga para a esquerda em $a$ graus.</td>
+                <td><code>pe 45</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <h3>2.2 Comandos de Tela</h3>
+        <p>Estes comandos atuam na limpeza da Área de Desenho e no reinício do ambiente:</p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Comando</th>
+                <th>Significado e Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>tat</code></td>
+                <td><strong>Tartaruga apaga tela:</strong> apaga os desenhos, levanta a caneta, posiciona a tartaruga no centro $(0, 0)$ e a aponta para cima.</td>
+              </tr>
+              <tr>
+                <td><code>lt</code></td>
+                <td><strong>Limpa tela:</strong> recarrega a página do aplicativo, esvaziando completamente a memória, o histórico e a Área de Desenho.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3 MOVIMENTAÇÃO E COORDENADAS -->
+    <section id="coordenadas">
+      <div class="chapter-card">
+        <span class="badge badge-azul">Plano Cartesiano</span>
+        <h3>2.3 Movimentação e Coordenadas</h3>
+        <p>
+          A Área de Desenho funciona como um <strong>plano cartesiano</strong> com $700$ pixels de largura por $500$
+          pixels de altura, com a origem $(0, 0)$ localizada exatamente no centro da tela:
+        </p>
+        <ul>
+          <li><strong>Eixo $X$ (horizontal):</strong> estende-se de $-350$ (borda esquerda) a $350$ (borda direita).</li>
+          <li><strong>Eixo $Y$ (vertical):</strong> estende-se de $-250$ (borda inferior) a $250$ (borda superior).</li>
+        </ul>
+
+        <figure class="manual-figure">
+          <img src="imagem_plano_cartesiano.png" alt="Limites e coordenadas cartesianas da Área de Desenho" class="img-medium">
+          <figcaption>Figura 6 — Limites e coordenadas da Área de Desenho.</figcaption>
+        </figure>
+
+        <h4>Comandos de Posicionamento e Orientação Absoluta</h4>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Comando</th>
+                <th>Descrição</th>
+                <th>Exemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>mudepos x y</code></td>
+                <td>Move a tartaruga diretamente para o ponto de coordenadas $(x, y)$.</td>
+                <td><code>mudepos 100 50</code></td>
+              </tr>
+              <tr>
+                <td><code>mudex x</code></td>
+                <td>Altera apenas a posição horizontal da tartaruga para a coordenada $x$.</td>
+                <td><code>mudex -50</code></td>
+              </tr>
+              <tr>
+                <td><code>mudey y</code></td>
+                <td>Altera apenas a posição vertical da tartaruga para a coordenada $y$.</td>
+                <td><code>mudey 100</code></td>
+              </tr>
+              <tr>
+                <td><code>centro</code></td>
+                <td>Move a tartaruga para a origem $(0, 0)$ apontando para a direção superior.</td>
+                <td><code>centro</code></td>
+              </tr>
+              <tr>
+                <td><code>cima</code></td>
+                <td>Ajusta a orientação da tartaruga estritamente para cima (ângulo de $90^\circ$), sem movê-la do lugar.</td>
+                <td><code>cima</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.4 COMANDOS DO LÁPIS E CORES -->
+    <section id="lapis-cores">
+      <div class="chapter-card">
+        <span class="badge badge-verde">Traçado e Paleta</span>
+        <h3>2.4 Comandos do Lápis e Cores</h3>
+        <p>
+          Os comandos do lápis controlam o rastro deixado pela tartaruga durante seus deslocamentos e a cor da tinta
+          utilizada no desenho:
+        </p>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Comando</th>
+                <th>Descrição</th>
+                <th>Exemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ul</code></td>
+                <td><strong>Use lápis:</strong> encosta o lápis na tela para desenhar ao se mover, usando a cor previamente definida.</td>
+                <td><code>ul</code></td>
+              </tr>
+              <tr>
+                <td><code>ub</code></td>
+                <td>
+                  <strong>Use borracha:</strong> configura o lápis para a cor branca de fundo e abaixa a caneta para apagar traços.<br>
+                  <span class="warning-inline">⚠️ Esse comando não tem um bom resultado; evite usá-lo!</span>
+                </td>
+                <td><code>ub</code></td>
+              </tr>
+              <tr>
+                <td><code>un</code></td>
+                <td><strong>Use nada:</strong> levanta o lápis para que a tartaruga se mova sem deixar rastro.</td>
+                <td><code>un</code></td>
+              </tr>
+              <tr>
+                <td><code>mudecl cor</code></td>
+                <td>Altera a cor do traçado. Aceita o nome da cor, o número correspondente ou uma lista RGB no formato <code>[R G B]</code>.</td>
+                <td><code>mudecl azul</code><br><code>mudecl 4</code><br><code>mudecl [0 0 255]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Tabela de Cores Padrão (<code>mudecl</code>)</h4>
+        <div class="table-wrapper">
+          <table class="colors-table">
+            <thead>
+              <tr>
+                <th>Número</th>
+                <th>Nome da Cor</th>
+                <th>RGB</th>
+                <th>Amostra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td><code>preto</code></td><td><code>[0 0 0]</code></td><td><span class="color-swatch" style="background-color:#000000;" title="preto"></span></td></tr>
+              <tr><td>1</td><td><code>vermelho</code></td><td><code>[255 0 0]</code></td><td><span class="color-swatch" style="background-color:#FF0000;" title="vermelho"></span></td></tr>
+              <tr><td>2</td><td><code>verde</code></td><td><code>[0 255 0]</code></td><td><span class="color-swatch" style="background-color:#00FF00;" title="verde"></span></td></tr>
+              <tr><td>3</td><td><code>amarelo</code></td><td><code>[255 255 0]</code></td><td><span class="color-swatch" style="background-color:#FFFF00;" title="amarelo"></span></td></tr>
+              <tr><td>4</td><td><code>azul</code></td><td><code>[0 0 255]</code></td><td><span class="color-swatch" style="background-color:#0000FF;" title="azul"></span></td></tr>
+              <tr><td>5</td><td><code>magenta</code></td><td><code>[255 0 255]</code></td><td><span class="color-swatch" style="background-color:#FF00FF;" title="magenta"></span></td></tr>
+              <tr><td>6</td><td><code>ciano</code></td><td><code>[0 255 255]</code></td><td><span class="color-swatch" style="background-color:#00FFFF;" title="ciano"></span></td></tr>
+              <tr><td>7</td><td><code>branco</code></td><td><code>[255 255 255]</code></td><td><span class="color-swatch" style="background-color:#FFFFFF;" title="branco"></span></td></tr>
+              <tr><td>8</td><td><code>cinza</code></td><td><code>[128 128 128]</code></td><td><span class="color-swatch" style="background-color:#808080;" title="cinza"></span></td></tr>
+              <tr><td>9</td><td><code>cinzaclaro</code></td><td><code>[192 192 192]</code></td><td><span class="color-swatch" style="background-color:#C0C0C0;" title="cinzaclaro"></span></td></tr>
+              <tr><td>10</td><td><code>vermelhoescuro</code></td><td><code>[128 0 0]</code></td><td><span class="color-swatch" style="background-color:#800000;" title="vermelhoescuro"></span></td></tr>
+              <tr><td>11</td><td><code>verdeescuro</code></td><td><code>[0 128 0]</code></td><td><span class="color-swatch" style="background-color:#008000;" title="verdeescuro"></span></td></tr>
+              <tr><td>12</td><td><code>azulescuro</code></td><td><code>[0 0 128]</code></td><td><span class="color-swatch" style="background-color:#000080;" title="azulescuro"></span></td></tr>
+              <tr><td>13</td><td><code>laranja</code></td><td><code>[255 200 0]</code></td><td><span class="color-swatch" style="background-color:#FFC800;" title="laranja"></span></td></tr>
+              <tr><td>14</td><td><code>rosa</code></td><td><code>[255 175 175]</code></td><td><span class="color-swatch" style="background-color:#FFAFAF;" title="rosa"></span></td></tr>
+              <tr><td>15</td><td><code>violeta</code></td><td><code>[128 0 255]</code></td><td><span class="color-swatch" style="background-color:#8000FF;" title="violeta"></span></td></tr>
+              <tr><td>16</td><td><code>marrom</code></td><td><code>[153 102 0]</code></td><td><span class="color-swatch" style="background-color:#996600;" title="marrom"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 COMANDO REPITA -->
+    <section id="repita">
+      <div class="chapter-card teal">
+        <span class="badge badge-verde">Estrutura de Repetição</span>
+        <h3>2.5 Comando <code>repita</code></h3>
+        <p>
+          O comando <code>repita</code> é uma estrutura de repetição que executa um conjunto de instruções de maneira
+          cíclica por um número determinado de vezes. A sintaxe exige o número de repetições seguido por uma lista de
+          comandos delimitados por colchetes:
+        </p>
+
+        <pre><code>repita n [comandos]</code></pre>
+
+        <p>
+          Dentro dos colchetes podem ser combinados comandos básicos de movimentação (<code>pf</code>, <code>pt</code>,
+          <code>pd</code>, <code>pe</code>), comandos do lápis e cores (<code>ul</code>, <code>un</code>,
+          <code>ub</code>, <code>mudecl</code>) e comandos de posicionamento absoluto (<code>mudepos</code>,
+          <code>mudex</code>, <code>mudey</code>, <code>centro</code>). O interpretador executa cada instrução
+          sequencialmente até concluir todo o ciclo.
+        </p>
+
+        <div class="exemplo-box">
+          <p><strong>Exemplo:</strong> desenhar um quadrado de lado 100 girando à esquerda (como na Figura 7):</p>
+          <pre><code>repita 4 [pf 100 pe 90]</code></pre>
+          <p>Ou, girando à direita:</p>
+          <pre><code>repita 4 [pf 100 pd 90]</code></pre>
+        </div>
+
+        <figure class="manual-figure">
+          <img src="imagem_exemplo_repita.png" alt="Exemplo de traçado geométrico utilizando o comando repita">
+          <figcaption>Figura 7 — Exemplo de traçado geométrico utilizando a estrutura <code>repita</code>.</figcaption>
+        </figure>
+
+        <div class="video-row">
+          <a href="https://youtu.be/TzylHqhVoho" class="btn btn-video" target="_blank" rel="noopener">
+            ▶️ Assistir ao vídeo: Comando repita
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.6 COMANDO APRENDA -->
+    <section id="aprenda">
+      <div class="chapter-card teal">
+        <span class="badge badge-verde">Criação de Procedimentos</span>
+        <h3>2.6 Comando <code>aprenda</code></h3>
+        <p>
+          O comando <code>aprenda</code> permite criar novos comandos (chamados de <strong>procedimentos</strong>),
+          expandindo o vocabulário reconhecido pela tartaruga. Ele deve ser escrito no
+          <strong>Editor de Procedimentos</strong>.
+        </p>
+        <p>
+          A definição começa com a palavra-chave <code>aprenda</code>, seguida pelo nome do procedimento e, caso existam,
+          pelos seus <strong>parâmetros</strong> precedidos por dois-pontos (<code>:</code>). Parâmetros são valores
+          fornecidos pelo usuário ao chamar o procedimento — assim como em <code>pf 100</code>, em que <code>100</code>
+          é o parâmetro de <code>pf</code>. O bloco de instruções deve ser encerrado obrigatoriamente com a palavra
+          <code>fim</code>.
+        </p>
+
+        <div class="tip-box">
+          <strong>💡 Dica importante:</strong> tanto no nome do procedimento quanto no nome dos parâmetros,
+          <strong>evite usar símbolos</strong> (<code>@</code>, <code>#</code>, <code>$</code>, <code>%</code>, etc.)
+          e <strong>evite usar palavras com acento</strong>.
+        </div>
+
+        <h4>Sintaxe Padrão</h4>
+        <pre><code>aprenda nome_do_procedimento :parametro1 :parametro2
+    comandos
+fim</code></pre>
+
+        <div class="exemplo-box azul">
+          <p>
+            <strong>Exemplo no Editor de Procedimentos:</strong> criação do procedimento <code>quadrado</code> com um
+            único parâmetro (<code>:lado</code>):
+          </p>
+          <pre><code>aprenda quadrado :lado
+    repita 4 [pf :lado pd 90]
+fim</code></pre>
+          <p>
+            Após clicar em <strong>Executar</strong> no Editor de Procedimentos, o novo comando integra a memória ativa
+            da tartaruga e pode ser usado tanto no Comando Interativo quanto dentro de outros procedimentos (por exemplo,
+            <code>quadrado 100</code>).
+          </p>
+        </div>
+
+        <div class="exemplo-box">
+          <p>
+            <strong>Sequência executada no Comando Interativo (Figura 8):</strong>
+          </p>
+          <pre><code>quadrado 100
+un
+pt 200
+ul
+mudecl vermelho
+quadrado 50</code></pre>
+          <p>
+            Nessa sequência, a tartaruga desenha um quadrado de lado <code>100</code> (<code>quadrado 100</code>) em azul
+            (cor inicial do LogoAX), levanta o lápis (<code>un</code>), recua <code>200</code> passos
+            (<code>pt 200</code>), abaixa novamente o lápis (<code>ul</code>), altera a cor para
+            <span class="text-red">vermelho</span> (<code>mudecl vermelho</code>) e desenha um quadrado de lado
+            <code>50</code> (<code>quadrado 50</code>).
+          </p>
+        </div>
+
+        <figure class="manual-figure">
+          <img src="imagem_exemplo_aprenda.png" alt="Exemplo de traçado geométrico utilizando o comando aprenda">
+          <figcaption>Figura 8 — Exemplo de traçado geométrico utilizando a estrutura <code>aprenda</code>.</figcaption>
+        </figure>
+
+        <div class="video-row">
+          <a href="https://youtu.be/J1RFn4tVK1I" class="btn btn-video" target="_blank" rel="noopener">
+            ▶️ Assistir ao vídeo: Comando aprenda
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <strong>Autoria:</strong> Professor Alex Jordane, em colaboração com Inteligência Artificial (Gemini).<br>
+        Material de propósito educacional desenvolvido para a disciplina <em>Tecnologias Digitais em Educação Matemática</em>.<br>
+        Esta obra está licenciada sob uma Licença <strong>Creative Commons Atribuição-NãoComercial-SemDerivações 4.0
+          Internacional (CC BY-NC-ND 4.0)</strong>.
+      </p>
+      <p> O compartilhamento e a reprodução deste material são permitidos para fins didáticos, desde que citadas a fonte
+        e a autoria.</p>
+      <img src="https://alexjordane.github.io/CC.png" alt="Licença Creative Commons CC BY-NC-ND 4.0">
+    </footer>
+  </div>
+
+</body>
+
+</html>
